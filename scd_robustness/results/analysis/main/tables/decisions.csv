@@ -1,0 +1,16 @@
+hypothesis,system,stressor,metric,n,effect,p,p_holm,verdict,note
+H1,oscd_online,blur,miou,10,-0.9499999999999998,0.001953125,0.02734375,supported,blur s* = 64
+H1,oscd_online,exposure,miou,10,-0.9400000000000001,0.001953125,0.02734375,supported,exposure_over s* = 2; exposure_under s* = -4
+H1,oscd_online,views,miou,10,0.08,0.796875,1.0,not supported,views s* = none in grid
+H1,mv3dcd,blur,miou,10,-0.8799999999999999,0.001953125,0.02734375,supported,blur s* = 64
+H1,mv3dcd,exposure,miou,10,-0.9,0.001953125,0.02734375,supported,exposure_over s* = 2; exposure_under s* = -4
+H1,mv3dcd,views,miou,10,-0.6099999999999999,0.009765625,0.05859375,not supported,views s* = none in grid
+H2,oscd_online,blur,far_mean,10,0.96,0.001953125,0.02734375,supported,
+H2,oscd_online,exposure,far_mean,10,0.9,0.001953125,0.02734375,supported,
+H3,oscd_online,blur+exposure+views,cw_fp,0,,1.0,1.0,insufficient data (n = 0),
+H3,oscd_online,blur+exposure+views,auprc,10,-0.5,0.001953125,0.02734375,supported,
+H3,mv3dcd,blur+exposure+views,cw_fp,7,0.12536753210454238,0.578125,1.0,not supported,"[n = 7 scenes: smallest attainable p = 0.0156, cannot pass the first Holm step (alpha/m = 0.00333)]"
+H3,mv3dcd,blur+exposure+views,auprc,10,-0.58,0.001953125,0.02734375,supported,
+H4,oscd_refined vs oscd_online,views,AUDC(miou),10,-0.04818108007678066,0.009765625,0.05859375,not supported,
+H4,oscd_refined vs oscd_online,blur,AUDC(miou),10,-0.033436254437431354,0.009765625,0.05859375,not supported,
+H5,oscd_online,all,LOSO AUROC (frame failure),10,0.8125101487194495,0.00019998000199980003,0.0029997000299970007,supported,

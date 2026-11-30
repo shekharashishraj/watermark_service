@@ -6,6 +6,10 @@ and evaluate every run the same way.
 
 - The plan: [`docs/experiment_plan.md`](docs/experiment_plan.md).
 - The papers: [`docs/papers_explained.md`](docs/papers_explained.md).
+- **Results** (final analysis, 25 Oct 2026): [`results/`](results/README.md): run summaries, the analysis report,
+  tables and figures.
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (NeurIPS format; LaTeX source and figures alongside).
+- **Final presentation:** [`presentation/CSE598_Group13_final_research.pptx`](presentation/CSE598_Group13_final_research.pptx).
 
 ```
 configs/      paths.yaml, perturbations.yaml (stressor catalog), experiments/e*.yaml (one per plan stage),
@@ -18,6 +22,9 @@ scripts/      CLIs: scd_plan, make_variants, run_oscd, run_mv3dcd, evaluate_run,
               analyze, make_figures
 slurm/        array-job scripts + submit_experiment.sh (dependency chain) + analyze.sbatch
 tests/        CPU tests on a synthetic dataset (pytest)
+results/      final outputs copied from $SCD_ROOT/results (summaries, analysis report, tables, figures)
+paper/        the report (main.tex, main.pdf, figures)
+presentation/ the final talk
 ```
 
 ## How it fits together
@@ -184,7 +191,7 @@ It works on partial results: whatever has finished is analysed, and the rest is 
 | `scd/analysis/calibration.py` | Reliability diagrams, clean-fitted isotonic recalibration and threshold transfer across scene folds |
 | `scd/analysis/hypotheses.py` | G1, identity check, H1 (trend + s\* + knee), H2, H3, H4 (AUDC) + E7 attribution and warm-up, H5 (LOSO model, trust rule) |
 
-**Power caveat.** MV3DCD runs on 5 scenes in `e4_main`, where the smallest attainable Wilcoxon p-value is 0.0625, so its primary tests can never pass. The report says so. Before E4, decide between running all 10 scenes and reporting MV3DCD as CIs only (`docs/experiment_plan.md` §10).
+**Power caveat.** With 5 scenes the smallest attainable Wilcoxon p-value is 0.0625, so MV3DCD's primary tests could never pass. E4 therefore ran MV3DCD on all 10 scenes (`docs/PREREGISTRATION.md` §3).
 
 ## Testing locally (no GPU)
 ```bash

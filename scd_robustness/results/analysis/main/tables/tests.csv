@@ -1,0 +1,45 @@
+hypothesis,system,stressor,metric,primary,n,effect,expected,direction_ok,p,effect_lo,effect_hi,effect_name,any_level_increase,max_delta,audc_online,audc_refined,base_failure_rate,n_frames,p_holm,significant,min_attainable_p
+H1,oscd_online,blur,miou,True,10,-0.9499999999999998,negative,True,0.001953125,-0.9999999999999998,-0.8899999999999997,mean Spearman rho,,,,,,,0.02734375,True,0.001953125
+H1,oscd_online,exposure,miou,True,10,-0.9400000000000001,negative,True,0.001953125,-1.0,-0.8799999999999999,mean Spearman rho,,,,,,,0.02734375,True,0.001953125
+H1,oscd_online,views,miou,True,10,0.08,negative,False,0.796875,-0.36,0.4999999999999999,mean Spearman rho,,,,,,,1.0,False,0.001953125
+H1,mv3dcd,blur,miou,True,10,-0.8799999999999999,negative,True,0.001953125,-0.9899999999999999,-0.7299999999999999,mean Spearman rho,,,,,,,0.02734375,True,0.001953125
+H1,mv3dcd,exposure,miou,True,10,-0.9,negative,True,0.001953125,-1.0,-0.8,mean Spearman rho,,,,,,,0.02734375,True,0.001953125
+H1,mv3dcd,views,miou,True,10,-0.6099999999999999,negative,True,0.009765625,-0.9199999999999999,-0.23999999999999994,mean Spearman rho,,,,,,,0.05859375,False,0.001953125
+H1,oscd_refined,blur,miou,False,10,-0.9899999999999999,negative,True,0.001953125,-0.9999999999999998,-0.97,mean Spearman rho,,,,,,,,False,0.001953125
+H1,oscd_refined,exposure,miou,False,10,-0.96,negative,True,0.001953125,-1.0,-0.9,mean Spearman rho,,,,,,,,False,0.001953125
+H1,oscd_refined,views,miou,False,10,-0.6699999999999998,negative,True,0.009765625,-0.9199999999999999,-0.3399999999999999,mean Spearman rho,,,,,,,,False,0.001953125
+H2,oscd_online,blur,far_mean,True,10,0.96,positive,True,0.001953125,0.9299999999999999,0.9899999999999999,mean Spearman rho,True,0.201959215309298,,,,,0.02734375,True,0.001953125
+H2,oscd_online,blur,ffr,False,10,0.4307793505625546,positive,True,0.015625,0.18305162359361343,0.6533771857710701,mean Spearman rho,True,0.5203875644612971,,,,,,False,0.001953125
+H2,oscd_online,exposure,far_mean,True,10,0.9,positive,True,0.001953125,0.8399999999999999,0.96,mean Spearman rho,True,0.07811458280581526,,,,,0.02734375,True,0.001953125
+H2,oscd_online,exposure,ffr,False,10,0.9948683298050514,positive,True,0.001953125,0.9846049894151541,1.0,mean Spearman rho,True,0.4728153256917901,,,,,,False,0.001953125
+H2,oscd_refined,blur,far_mean,False,10,0.96,positive,True,0.001953125,0.9299999999999999,0.9899999999999999,mean Spearman rho,True,0.19675366771246508,,,,,,False,0.001953125
+H2,oscd_refined,blur,ffr,False,10,0.436081813440543,positive,True,0.01171875,0.1958402296844359,0.6298682921778052,mean Spearman rho,True,0.5859843133917281,,,,,,False,0.001953125
+H2,oscd_refined,exposure,far_mean,False,10,0.9199999999999999,positive,True,0.001953125,0.86,0.9800000000000001,mean Spearman rho,True,0.08561997324461704,,,,,,False,0.001953125
+H2,oscd_refined,exposure,ffr,False,10,0.9897366596101028,positive,True,0.001953125,0.9743416490252569,1.0,mean Spearman rho,True,0.5513571247500827,,,,,,False,0.001953125
+H3,oscd_online,blur,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_online,exposure,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_online,views,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_online,blur+exposure+views,cw_fp,True,0,,positive,False,1.0,,,mean over stressors of Spearman rho,,,,,,,1.0,False,1.0
+H3,oscd_online,blur,auprc,False,10,-0.9199999999999999,negative,True,0.001953125,-0.9799999999999999,-0.8399999999999999,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_online,exposure,auprc,False,10,-0.8600000000000001,negative,True,0.001953125,-0.9800000000000001,-0.72,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_online,views,auprc,False,10,0.27999999999999997,negative,False,0.33203125,-0.2599999999999999,0.76,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_online,blur+exposure+views,auprc,True,10,-0.5,negative,True,0.001953125,-0.6699999999999999,-0.3466666666666667,mean over stressors of Spearman rho,,,,,,,0.02734375,True,0.001953125
+H3,mv3dcd,blur,cw_fp,False,4,-0.22499999999999992,positive,False,0.625,-0.9499999999999998,0.5,mean Spearman rho,,,,,,,,False,0.125
+H3,mv3dcd,exposure,cw_fp,False,5,-0.10836022205056776,positive,False,0.5625,-0.36,0.14327955589886443,mean Spearman rho,,,,,,,,False,0.0625
+H3,mv3dcd,views,cw_fp,False,7,0.4321785678792648,positive,True,0.046875,0.13533182867405263,0.6724438258837925,mean Spearman rho,,,,,,,,False,0.015625
+H3,mv3dcd,blur+exposure+views,cw_fp,True,7,0.12536753210454238,positive,True,0.578125,-0.1564242974435839,0.40864711672331333,mean over stressors of Spearman rho,,,,,,,1.0,False,0.015625
+H3,mv3dcd,blur,auprc,False,10,-0.7199999999999999,negative,True,0.00390625,-0.9099999999999998,-0.5099999999999999,mean Spearman rho,,,,,,,,False,0.001953125
+H3,mv3dcd,exposure,auprc,False,10,-0.7,negative,True,0.005859375,-0.9,-0.41999999999999993,mean Spearman rho,,,,,,,,False,0.001953125
+H3,mv3dcd,views,auprc,False,10,-0.31999999999999995,negative,True,0.138671875,-0.6899999999999998,0.09000000000000001,mean Spearman rho,,,,,,,,False,0.001953125
+H3,mv3dcd,blur+exposure+views,auprc,True,10,-0.58,negative,True,0.001953125,-0.7433333333333333,-0.4133333333333333,mean over stressors of Spearman rho,,,,,,,0.02734375,True,0.001953125
+H3,oscd_refined,blur,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_refined,exposure,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_refined,views,cw_fp,False,0,,positive,False,1.0,,,mean Spearman rho,,,,,,,,False,1.0
+H3,oscd_refined,blur+exposure+views,cw_fp,False,0,,positive,False,1.0,,,mean over stressors of Spearman rho,,,,,,,,False,1.0
+H3,oscd_refined,blur,auprc,False,10,-0.97,negative,True,0.001953125,-0.9999999999999998,-0.9299999999999999,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_refined,exposure,auprc,False,10,-0.9600000000000002,negative,True,0.001953125,-1.0,-0.9,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_refined,views,auprc,False,10,-0.8399999999999999,negative,True,0.001953125,-0.9399999999999998,-0.7,mean Spearman rho,,,,,,,,False,0.001953125
+H3,oscd_refined,blur+exposure+views,auprc,False,10,-0.9233333333333332,negative,True,0.001953125,-0.9666666666666666,-0.8733333333333333,mean over stressors of Spearman rho,,,,,,,,False,0.001953125
+H4,oscd_refined vs oscd_online,views,AUDC(miou),True,10,-0.04818108007678066,positive,False,0.009765625,-0.07718248429079164,-0.02039020122017475,mean AUDC(refined) - AUDC(online),,,0.9999712095798536,0.9517901295030728,,,0.05859375,False,0.001953125
+H4,oscd_refined vs oscd_online,blur,AUDC(miou),True,10,-0.033436254437431354,positive,False,0.009765625,-0.04901855278326585,-0.0165711493249834,mean AUDC(refined) - AUDC(online),,,0.7227478333600632,0.6893115789226318,,,0.05859375,False,0.001953125
+H5,oscd_online,all,LOSO AUROC (frame failure),True,10,0.8125101487194495,positive,True,0.00019998000199980003,0.7485379642559009,0.8961579972395604,AUROC,,,,,0.29473521692141424,6477.0,0.0029997000299970007,True,

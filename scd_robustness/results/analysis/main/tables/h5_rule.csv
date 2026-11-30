@@ -1,0 +1,2 @@
+rule,heldout_coverage,heldout_risk_kept,risk_all,heldout_rejection_precision,heldout_failure_recall,min_coverage
+reject if log_n_ba_inliers < 195.5 or lap_var < 223.2,0.7088158097884824,0.18470921367893706,0.29473521692141424,0.5625662778366914,0.5557883708748036,0.7

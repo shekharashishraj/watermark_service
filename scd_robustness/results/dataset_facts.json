@@ -1,0 +1,771 @@
+{
+  "data_online": "/scratch/$USER/scd/data/raw/online/PASLCD",
+  "data_offline": "/scratch/$USER/scd/data/raw/offline/PASLCD",
+  "scenes": {
+    "Cantina": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 72,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2269,
+            4034,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 72,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2270,
+            4037,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 97,
+        "colmap_points": 25942,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 68,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2269,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 68,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2270,
+            4037,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 93,
+        "colmap_points": 25149,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Lounge": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 71,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2269,
+            4034,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 71,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2269,
+            4036,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 96,
+        "colmap_points": 26957,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 52,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2269,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 52,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2269,
+            4035,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 77,
+        "colmap_points": 18628,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Printing_area": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 60,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2268,
+            4034,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 60,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2268,
+            4035,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 85,
+        "colmap_points": 27998,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 50,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2269,
+            4035,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 50,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2269,
+            4035,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 75,
+        "colmap_points": 24265,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Lunch_room": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 109,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2270,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 109,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2270,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 134,
+        "colmap_points": 22947,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 108,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2270,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 108,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2270,
+            4033,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 133,
+        "colmap_points": 22685,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Meeting_room": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 50,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2270,
+            4035,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 50,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2269,
+            4034,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 75,
+        "colmap_points": 7390,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 54,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2268,
+            4032,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 54,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2267,
+            4032,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".jpg"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 79,
+        "colmap_points": 7463,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Garden": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 60,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2265,
+            4028,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 60,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2265,
+            4027,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 85,
+        "colmap_points": 43661,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 69,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2259,
+            4016,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 69,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2262,
+            4021,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 94,
+        "colmap_points": 55625,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Pots": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 64,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2252,
+            4000,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 64,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2264,
+            4021,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 89,
+        "colmap_points": 36245,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 59,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2248,
+            3994,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 59,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2250,
+            3995,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 84,
+        "colmap_points": 39259,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Zen": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 70,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2249,
+            3996,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 70,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2251,
+            3999,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 95,
+        "colmap_points": 43898,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 60,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2250,
+            3997,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 60,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2253,
+            4001,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 85,
+        "colmap_points": 33850,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Playground": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 65,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2261,
+            4020,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 65,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2262,
+            4021,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 90,
+        "colmap_points": 17658,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 63,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2263,
+            4022,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 63,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2263,
+            4022,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 88,
+        "colmap_points": 15494,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    },
+    "Porch": {
+      "Instance_1": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 55,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2257,
+            4013,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 55,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2257,
+            4013,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 80,
+        "colmap_points": 33124,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "Instance_2": {
+        "online_inference_frames": 25,
+        "online_reference_frames": 66,
+        "online_gt_masks": 25,
+        "online_gt_without_frame": [],
+        "online_reference_ply": true,
+        "online_reference_sparse": true,
+        "online_first_image": {
+          "shape": [
+            2257,
+            4013,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_test_frames": 25,
+        "offline_reference_frames": 66,
+        "offline_gt_masks": 25,
+        "offline_first_test_image": {
+          "shape": [
+            2258,
+            4016,
+            3
+          ],
+          "dtype": "uint8",
+          "ext": ".JPG"
+        },
+        "offline_same_names_as_online": true,
+        "colmap_images": 91,
+        "colmap_points": 36456,
+        "colmap_camera_models": {
+          "PINHOLE": 2
+        },
+        "colmap_missing_test_frames": []
+      },
+      "instances_share_inference_images": false,
+      "identical_inference_files": 0
+    }
+  },
+  "problems": [],
+  "summary": {
+    "scenes_with_shared_inference_images": [],
+    "n_problems": 0
+  }
+}

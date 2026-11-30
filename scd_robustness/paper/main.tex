@@ -1,0 +1,212 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{placeins}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\graphicspath{{figures/}}
+\makeatletter
+\renewcommand{\@noticestring}{CSE 598, Arizona State University, Fall 2026.}
+\makeatother
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+
+\title{Robustness of 3D Gaussian Splatting Scene Change Detection under Degraded Revisit Imagery}
+
+\author{%
+  Ashish Raj Shekhar \quad Yashwardhan Ramchaware \quad Rohit Shinde\\
+  School of Computing and Augmented Intelligence\\
+  Arizona State University, Tempe, AZ, USA\\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scene change detectors built on 3D Gaussian Splatting (3DGS) are evaluated on sharp, well-exposed revisit images. We measure how two recent detectors, O-SCD and MV3DCD, respond when revisit images are degraded. Both were first reproduced on PASLCD to within 0.01 mIoU of published values. Motion blur, exposure shift and view reduction were then applied to the revisit images only, across 10 scenes and approximately 1,350 runs, under a pre-registered analysis with Holm correction over 15 tests. Blur and exposure significantly reduce mIoU for both detectors; view reduction does not. Accuracy loss is driven by false positives rather than false negatives until pose estimation fails. On no-change pairs, the false-alarm area of O-SCD rises from 1.4\% to 21.5\% of the image at 128~px of blur. The apparent advantage of MV3DCD under blur is consistent with its lower working resolution. Calibration fitted on clean data does not transfer to heavily blurred data. Per-frame signals predict frame failure with a leave-one-scene-out AUROC of 0.81.
+\end{abstract}
+
+\section{Introduction}
+Scene change detection (SCD) identifies differences between a mapped scene and a later revisit. 3DGS~\cite{kerbl2023gaussian} enables this by rendering the reference scene from the estimated pose of each revisit image and comparing the render with the image. MV3DCD~\cite{galappaththige2025multi} fuses such comparisons offline across views. O-SCD~\cite{galappaththige2026online} performs them online, frame by frame, with an optional refinement pass. Both report results on revisit images of high quality. Robustness to common image corruptions is known to be a separate property from clean accuracy~\cite{hendrycks2019benchmarking}, and predictive uncertainty is known to degrade under dataset shift~\cite{ovadia2019can}. Neither has been quantified for 3DGS-based SCD.
+
+We address three questions. (Q1) How does accuracy degrade with blur, exposure error and view reduction, and at what severity does each detector fail? (Q2) What is the false-alarm behaviour when no physical change exists? (Q3) Can unreliable outputs be identified from detector scores or from per-frame signals? Our contributions are: a controlled degradation protocol for 3DGS-based SCD; a no-change control built from paired pre-change captures; a decomposition of accuracy loss into false positives and false negatives; and an evaluation of calibration transfer and frame-level failure prediction.
+
+\section{Method}
+\paragraph{Detectors and data.} We evaluate O-SCD (online and refined outputs) and MV3DCD at their released configurations, at $\nicefrac{1}{4}$ and $\nicefrac{1}{8}$ of native resolution respectively. O-SCD estimates revisit poses from the images. MV3DCD uses oracle COLMAP poses computed from clean images. PASLCD~\cite{galappaththige2025multi} provides 10 scenes (5 indoor, 5 outdoor), each with two instances captured under different illumination, and annotated change masks for 25 revisit views per instance.
+
+\paragraph{Degradation.} Degradation is applied only to revisit images, in linear RGB, so that the reference model and ground truth are unaffected. \emph{Motion blur:} a linear kernel of length $L\in\{16,32,64,128\}$ native pixels, with angle sampled uniformly per image. \emph{Exposure:} multiplication by $2^{\mathrm{EV}}$ with clipping, $\mathrm{EV}\in\{-4,-2,+1,+2\}$. \emph{View reduction:} nested random subsets retaining 60, 40, 20 or 12\% of views (three subsets per level). The baseline is an identity re-encoding through the same pipeline. Levels were selected in a two-scene pilot and frozen before the main experiment.
+
+\paragraph{No-change control.} Each scene has two pre-change captures with no physical change between them. We build the map from one and use the other as the revisit, in both directions, under blur ($L\le128$) and exposure ($-3\le\mathrm{EV}\le+2$). Every positive pixel is a false alarm. We report the false-alarm area (FAR) and the fraction of frames with more than 0.5\% of pixels flagged (FFR). O-SCD only is evaluated. A guard was added to its rasterizer backward pass for views containing no visible change Gaussians, a case that otherwise aborts on this control; the guard does not alter other runs.
+
+\paragraph{Metrics.} Frames without a prediction are scored as empty masks. We report mIoU, F1, false-positive and false-negative pixel fractions, AUPRC, expected calibration error (ECE, 15 equal-mass bins) and frame failure (IoU $<0.3$).
+
+\paragraph{Statistical analysis.} The hypotheses, levels and analysis were pre-registered. The scene is the unit of analysis ($n=10$); values are averaged across instances and view subsets. Intervals are percentile 95\% bootstrap over scenes (10,000 resamples). Trends use per-scene Spearman $\rho$ between severity and metric, tested by exact two-sided Wilcoxon signed-rank; the minimum Holm-adjusted $p$ under this design is 0.027. The 15 primary tests are Holm-corrected~\cite{holm1979simple} at $\alpha=0.05$. The failure boundary $s^*$ is the lowest severity at which the 95\% interval lower bound of the mean relative mIoU drop exceeds 10\%. Two deviations occurred: one O-SCD run in each of the main and no-change experiments failed at initialisation and was excluded (419/420, 199/200), and a planned iteration-matched arm for H4 was not run because H4 was not supported. Analyses not listed in the pre-registration are labelled exploratory.
+
+\section{Results}
+\paragraph{Reproduction and noise.} Table~\ref{tab:repro} shows agreement with published values under the released evaluators. Re-encoding through the pipeline without degradation changed O-SCD mIoU by $+0.002$ (online) and $+0.001$ (refined), within seed noise.
+
+\begin{table}[t]
+\caption{Clean reproduction (20 instances) and seed-to-seed noise (RMS over scenes of the SD across 3 seeds).}
+\label{tab:repro}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Output & mIoU (ours) & mIoU (published) & F1 (ours / published) & Noise SD (mIoU) \\
+\midrule
+O-SCD online  & 0.487 & 0.486 & 0.641 / 0.638 & 0.0033 \\
+O-SCD refined & 0.556 & 0.552 & 0.700 / 0.694 & 0.0112 \\
+MV3DCD        & 0.471 & 0.461 & 0.624 / 0.612 & 0.0023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Accuracy under degradation (H1).} Blur and exposure produce significant monotonic decline for both detectors (Figure~\ref{fig:curves}, Table~\ref{tab:tests}). View reduction does not reach significance: O-SCD online is unchanged at 12\% of views ($\rho=0.08$), and MV3DCD declines by 17\% ($\rho=-0.61$, $p_{\mathrm{Holm}}=0.059$). Table~\ref{tab:boundary} gives failure boundaries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{f1_degradation.pdf}
+\caption{mIoU (top) and F1 (bottom) by severity. Lines: mean of 10 scenes. Bands: 95\% scene-bootstrap intervals. Points: scenes. Triangles: failure boundary $s^*$.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+\caption{Failure boundary $s^*$ with relative mIoU drop at $s^*$, and drop at the strongest level tested.}
+\label{tab:boundary}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Degradation & O-SCD online & O-SCD refined & MV3DCD \\
+\midrule
+Blur, $s^*$ & 64 px (52\%) & 32 px (17\%) & 64 px (18\%) \\
+Blur 128 px & 88\% & 91\% & 74\% \\
+Blur knee, px [95\% CI] & 26 [22, 42] & 25 [20, 29] & 54 [50, 59] \\
+Over-exposure, $s^*$ & +2 EV (31\%) & +2 EV (39\%) & +2 EV (24\%) \\
+Under-exposure, $s^*$ & $-4$ EV (45\%) & $-2$ EV (17\%) & $-4$ EV (28\%) \\
+Under-exposure, $-4$ EV & 45\% & 54\% & 28\% \\
+View reduction, 12\% & none (0\%) & none (12\%) & none (17\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Resolution confound (exploratory).} MV3DCD appears more robust to blur at equal native kernel length. However, it operates at half the linear resolution of O-SCD, which halves the effective kernel. The ratio of blur knees (2.1) matches the resolution ratio. Comparing at equal working-resolution blur, relative drops for MV3DCD at $2L$ versus O-SCD online at $L$ are 3\% vs 2\% ($L=16$), 18\% vs 13\% ($L=32$) and 74\% vs 52\% ($L=64$). The data therefore do not support an intrinsic blur advantage for MV3DCD.
+
+\paragraph{Error decomposition (exploratory).} Accuracy loss is dominated by false positives (Figure~\ref{fig:fpfn}). For O-SCD online, the false-positive fraction rises from 1.1\% to 8.0\% of pixels at 64~px, while the false-negative fraction falls from 1.2\% to 0.8\%. Exposure behaves similarly: 6.9\% false positives at $-4$~EV and 4.4\% at $+2$~EV, with false negatives near 0.9\%. Object recall does not fall up to 64~px (smallest size bin: 0.63 clean, 0.82 at 64~px). Detectors over-segment rather than miss. The exception is O-SCD at 128~px, where 41.4\% of frames fail pose estimation, against 0.4\% at 64~px; these frames yield no prediction and false negatives double to 2.2\%. MV3DCD, with oracle poses, shows no such rise (0.8\% false negatives at 128~px) and reaches 17.0\% false positives. Pose estimation is therefore a distinct failure mode for O-SCD beyond 64~px.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{f2_fp_fn.pdf}
+\caption{False-positive (top) and false-negative (bottom) pixels as a fraction of the frame. Note the differing vertical scales.}
+\label{fig:fpfn}
+\end{figure}
+
+\paragraph{False alarms without change (H2).} FAR increases with severity for blur ($\rho=0.96$) and exposure ($\rho=0.90$), both $p_{\mathrm{Holm}}=0.027$ (Figure~\ref{fig:null}). O-SCD online flags 1.4\% of pixels at baseline, 5.1\% at 32~px, 17.6\% at 64~px and 21.5\% at 128~px; 9.2\% at $+2$~EV and 6.5\% at $-3$~EV. All increments exceed the noise criterion. FFR reaches 0.98 at 32~px and 0.69 at 128~px, because 30.6\% of frames fail pose estimation at that level and produce no prediction. The refined output behaves equivalently (20.9\% at 128~px). The non-zero baseline (FFR 0.48) is partly attributable to regions outside the reference capture, which this analysis does not separate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\linewidth]{f3_null_false_alarms.pdf}
+\caption{No-change control, O-SCD, 10 scenes, both directions. Top: FAR. Bottom: FFR.}
+\label{fig:null}
+\end{figure}
+
+\paragraph{Score quality and calibration (H3).} AUPRC declines with severity for both detectors ($p_{\mathrm{Holm}}=0.027$): from 0.55 to 0.10 for O-SCD online and from 0.64 to 0.30 for MV3DCD at 128~px. Raw O-SCD scores are not calibrated probabilities; almost all pixels lie in $[0.50, 0.65]$, giving ECE $\approx0.5$ (Figure~\ref{fig:rel}). Observed change rate in the top score bin falls from 0.66 (clean) to 0.13 at 128~px. MV3DCD is close to calibrated on clean data (ECE 0.007) and becomes overconfident at 128~px (ECE 0.120).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{f4_reliability.pdf}
+\caption{Reliability diagrams at three blur levels. The dashed line denotes perfect calibration.}
+\label{fig:rel}
+\end{figure}
+
+An isotonic map~\cite{zadrozny2002transforming} fitted on clean runs of held-out scenes reduces ECE on clean data to 0.006 (O-SCD online) and 0.003 (MV3DCD), but transfers poorly (Table~\ref{tab:ece}). At 128~px the error is 14 times the clean value for O-SCD online. Refitting on the degraded condition restores ECE to 0.020 and 0.015, so ranking information persists while the score-to-probability mapping shifts, consistent with observations for classifiers under shift~\cite{ovadia2019can}. The confident-false-positive test could not be evaluated: O-SCD never assigned $p\ge0.9$ to an unchanged pixel, and MV3DCD had 7 usable scenes, below the number needed to pass the first Holm step.
+
+\begin{table}[t]
+\caption{ECE after an isotonic map fitted on clean data from held-out scenes.}
+\label{tab:ece}
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Output & Clean & Blur 64 & Blur 128 & $+2$ EV & $-4$ EV & 12\% views \\
+\midrule
+O-SCD online  & 0.006 & 0.048 & 0.094 & 0.024 & 0.040 & 0.020 \\
+O-SCD refined & 0.002 & 0.056 & 0.111 & 0.034 & 0.049 & 0.009 \\
+MV3DCD        & 0.003 & 0.010 & 0.096 & 0.013 & 0.016 & 0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Online versus refined (H4).} H4 predicted that the online output degrades faster than the refined output. The opposite trend was observed. Refined retains less of its clean score in 9 of 10 scenes under both view reduction ($\Delta$AUDC $=-0.048$ [$-0.077$, $-0.020$]) and blur ($-0.033$ [$-0.049$, $-0.017$]), both $p_{\mathrm{Holm}}=0.059$. The 0.07 mIoU clean advantage of refinement vanishes at 64~px (0.245 for both), $-4$~EV (0.250 vs 0.263) and $+2$~EV (0.338 vs 0.344). False positives explain the difference: under view reduction to 12\%, they rise from 1.4\% to 2.5\% for refined and remain at 1.2\% for online, with false negatives unchanged in both.
+
+\paragraph{Frame failure prediction (H5).} A leave-one-scene-out logistic model on per-frame signals predicts O-SCD frame failure with AUROC 0.81 [0.75, 0.90] over 6,477 frames ($p_{\mathrm{Holm}}=0.003$). The strongest individual signals are the change-cue mean (0.83), per-frame optimisation loss (0.83), Laplacian variance (0.73) and bundle-adjustment inliers (0.67). Brightness (0.53) and clipped fraction (0.46) are uninformative. Figure~\ref{fig:trust} shows selective prediction~\cite{geifman2017selective} performance. A two-signal rule on inlier count and Laplacian variance, with thresholds chosen on 9 scenes and tested on the tenth, retains 70.9\% of frames and reduces failure among retained frames from 29.5\% to 18.5\%, with rejection precision 0.56 and failure recall 0.56.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{f7_trust_signals.pdf}
+\caption{Left: risk--coverage on held-out scenes. Right: AUROC per signal with 95\% intervals.}
+\label{fig:trust}
+\end{figure}
+
+\begin{table}[t]
+\caption{Pre-registered primary tests. $\rho$: mean per-scene Spearman correlation. $\Delta$: AUDC(refined) $-$ AUDC(online). CW-FP: confident false-positive rate.}
+\label{tab:tests}
+\centering
+\small
+\begin{tabular}{llllcl}
+\toprule
+ID & Output & Variable & Effect [95\% CI] & $p_{\mathrm{Holm}}$ & Decision \\
+\midrule
+H1 & O-SCD online & Blur & $\rho=-0.95$ [$-1.00$, $-0.89$] & 0.027 & Supported \\
+H1 & O-SCD online & Exposure & $\rho=-0.94$ [$-1.00$, $-0.88$] & 0.027 & Supported \\
+H1 & O-SCD online & Views & $\rho=0.08$ [$-0.36$, $0.50$] & 1.000 & Not supported \\
+H1 & MV3DCD & Blur & $\rho=-0.88$ [$-0.99$, $-0.73$] & 0.027 & Supported \\
+H1 & MV3DCD & Exposure & $\rho=-0.90$ [$-1.00$, $-0.80$] & 0.027 & Supported \\
+H1 & MV3DCD & Views & $\rho=-0.61$ [$-0.92$, $-0.24$] & 0.059 & Not supported \\
+H2 & O-SCD online & FAR, blur & $\rho=0.96$ [$0.93$, $0.99$] & 0.027 & Supported \\
+H2 & O-SCD online & FAR, exposure & $\rho=0.90$ [$0.84$, $0.96$] & 0.027 & Supported \\
+H3 & O-SCD online & AUPRC & $\rho=-0.50$ [$-0.67$, $-0.35$] & 0.027 & Supported \\
+H3 & MV3DCD & AUPRC & $\rho=-0.58$ [$-0.74$, $-0.41$] & 0.027 & Supported \\
+H3 & O-SCD online & CW-FP & no variance ($n=0$) & 1.000 & Not testable \\
+H3 & MV3DCD & CW-FP & $\rho=0.13$ [$-0.16$, $0.41$], $n=7$ & 1.000 & Not testable \\
+H4 & Refined vs online & Views & $\Delta=-0.048$ [$-0.077$, $-0.020$] & 0.059 & Not supported \\
+H4 & Refined vs online & Blur & $\Delta=-0.033$ [$-0.049$, $-0.017$] & 0.059 & Not supported \\
+H5 & O-SCD online & Frame failure & AUROC $=0.81$ [$0.75$, $0.90$] & 0.003 & Supported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Discussion}
+The primary mechanism of degradation under blur and exposure error is false-positive growth, not lost detections. This is expected from the comparison step of render-based SCD: degrading the revisit image alone creates a photometric and feature discrepancy against a clean render at unchanged locations. Clean-data accuracy is therefore a weak predictor of reliability in deployment, and false-alarm rate should be reported alongside mIoU.
+
+Comparisons between the two detectors require care. They differ in pose source, working resolution and cues, and the design does not isolate any one of these. The offline-versus-online distinction in particular cannot be inferred from these results. The insensitivity to view reduction indicates that, within the tested range, image quality is a stronger determinant of accuracy than view count: for O-SCD online, 3 sharp views give mIoU 0.486 and 25 views at 64~px blur give 0.245.
+
+\paragraph{Limitations.} Degradations are synthetic and applied to images, not sensors. Real blur is spatially varying and co-occurs with noise and rolling shutter. MV3DCD poses were computed from clean images, and the no-change baseline mixes illumination differences with incomplete reference coverage. Results derive from one dataset of 10 scenes, and the frame-failure analysis is restricted to O-SCD. With $n=10$, near-threshold effects such as H4 ($p_{\mathrm{Holm}}=0.059$) remain inconclusive.
+
+\section{Conclusion}
+Two 3DGS-based change detectors were reproduced and evaluated under controlled revisit degradation. Blur and exposure error significantly reduce accuracy and raise false alarms, primarily through false positives; view reduction has no significant effect. Pose failure is an additional failure mode for O-SCD at extreme blur. Calibration from clean data does not transfer to severe blur, whereas per-frame signals predict failure on unseen scenes. Future work should use real degraded captures, control pose source and resolution across detectors, stratify no-change alarms by map coverage, and determine whether the refinement trend is due to optimisation budget or access to future frames.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{galappaththige2025multi} C.~J. Galappaththige, J. Lai, L. Windrim, D. Dansereau, N. S\"underhauf, and D. Miller. Multi-view pose-agnostic change localization with zero labels. In \emph{CVPR}, pages 11600--11610, 2025.
+\bibitem{galappaththige2026online} C.~J. Galappaththige, J. Lai, L. Windrim, D. Dansereau, N. S\"underhauf, and D. Miller. Changes in real time: Online scene change detection with multi-view fusion. In \emph{CVPR}, pages 32246--32256, 2026.
+\bibitem{geifman2017selective} Y. Geifman and R. El-Yaniv. Selective classification for deep neural networks. In \emph{NeurIPS}, 2017.
+\bibitem{hendrycks2019benchmarking} D. Hendrycks and T. Dietterich. Benchmarking neural network robustness to common corruptions and perturbations. In \emph{ICLR}, 2019.
+\bibitem{holm1979simple} S. Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+\bibitem{kerbl2023gaussian} B. Kerbl, G. Kopanas, T. Leimk\"uhler, and G. Drettakis. 3D Gaussian splatting for real-time radiance field rendering. \emph{ACM Transactions on Graphics}, 42(4), 2023.
+\bibitem{ovadia2019can} Y. Ovadia, E. Fertig, J. Ren, Z. Nado, D. Sculley, S. Nowozin, J. Dillon, B. Lakshminarayanan, and J. Snoek. Can you trust your model's uncertainty? Evaluating predictive uncertainty under dataset shift. In \emph{NeurIPS}, 2019.
+\bibitem{zadrozny2002transforming} B. Zadrozny and C. Elkan. Transforming classifier scores into accurate multiclass probability estimates. In \emph{KDD}, pages 694--699, 2002.
+\end{thebibliography}
+
+\end{document}
